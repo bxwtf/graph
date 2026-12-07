@@ -10,7 +10,7 @@
 
 <div style="border:solid 1px black; width:fill; float:left;">
 <pre style="border:solid 1px black;"><input id="portrait1" type="checkbox" onchange="redraw();">portrait</pre>
-<pre id="data1" contenteditable="true" style="border:solid 1px black;">
+<textarea id="data1" style="border:solid 1px black; min-height: 24lh;">
 data
 0.0 -10.0
 0.5 -10.0
@@ -29,16 +29,16 @@ data
 5.0 0.38
 5.5 0.39
 6.0 0.40
-6.5 0.41</pre>
-<pre id="intervals1" contenteditable="true" style="border:solid 1px black;">
+6.5 0.41</textarea>
+<pre id="intervals1" contenteditable="true" style="border:solid 1px black; min-height: 2lh;">
 intervals
 1 0.05
 </pre>
-<pre id="bestfit1" contenteditable="true" style="border:solid 1px black;">
+<pre id="bestfit1" contenteditable="true" style="border:solid 1px black; min-height: 2lh;">
 line of best fit
 0.0 0.0
 </pre>
-<pre id="title1" contenteditable="true" style="border:solid 1px black;">
+<pre id="title1" contenteditable="true" style="border:solid 1px black; min-height: 2lh;">
 title.
 </pre>
 </div>
@@ -127,7 +127,7 @@ drawtext = (s, t, x, y) => {
 };
 
 redraw = () => {
-	if(data.innerText.trim() === "") data.innerText = "data\n1.0 1.0";
+	if(data.value.trim() === "") data.value = "data\n1.0 1.0";
 	if(intervals.innerText.trim() === "") intervals.innerText = "intervals\n1.0 1.0";
 	if(bestfit.innerText.trim() === "") bestfit.innerText = "line of best fit\n0.0 0.0";
 
@@ -168,7 +168,7 @@ redraw = () => {
 		}
 	});
 
-	parse(data.innerText).forEach(pt => {
+	parse(data.value).forEach(pt => {
 		let x = pt[0] * x_scale, y = pt[1] * y_scale;
 		drawcross(x, y)
 		ctx.save();
